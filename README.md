@@ -53,7 +53,7 @@ A construção é baseada na linguagem **Python**, utilizando a biblioteca `stru
 - [x] M1
 - [x] M2
 - [x] M3
-- [ ] M4
+- [x] M4
 - [ ] Tópico 1
 
 ## Discentes
