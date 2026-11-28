@@ -7,18 +7,6 @@ class Executor:
         self.buffer_pool = buffer_pool
         self.bplus_tree = bplus_tree
 
-    def execute(self, tree: dict):
-        op = tree["op"]
-        
-        if op == "CREATE":
-            return self._execute_create(tree)
-        elif op == "INSERT":
-            return self._execute_insert(tree)
-        elif op == "SELECT":
-            return self._execute_select(tree)
-        else:
-            raise Exception("COMANDO DIGITADO INVÁLIDO.")
-
     def _execute_create(self, tree):
         table_name = tree["table_name"]
         columns = tree["columns"]
@@ -46,4 +34,46 @@ class Executor:
 
         return "OK 1"
 
-    def 
+    def _execute_select(self, tree):
+        table_name = tree["table_name"]
+        columns = tree["columns"]
+        where = tree["where"]
+
+        table_info = self.catalog.search_table(table_name)
+
+        
+        if where is not None:
+            reached_value = where["value"]
+            
+            
+            ptr_solo = self.bplus_tree.search(reached_value)
+            
+            if ptr_solo is None:
+                return "NENHUM REGISTRO ENCONTRADO."
+            
+            page_id = ptr_solo // 1000
+            slot = ptr_solo % 1000
+            
+            page = self.buffer_pool.fetch_page(page_id)
+            record_bytes = page.get_record(slot)
+            
+            import struct
+            id_lido = struct.unpack(">I", record_bytes[0:4])[0]
+            nome_lido = record_bytes[4:8].decode("utf-8").strip('\x00')
+            
+            return f"{id_lido}|{nome_lido}"
+        
+        else:
+            return "SELECT sem WHERE ainda não implementado no M4. O M5 fará isso."
+
+    def execute(self, tree: dict):
+        op = tree["op"]
+        
+        if op == "CREATE":
+            return self._execute_create(tree)
+        elif op == "INSERT":
+            return self._execute_insert(tree)
+        elif op == "SELECT":
+            return self._execute_select(tree)
+        else:
+            raise Exception("COMANDO DIGITADO INVÁLIDO.")
