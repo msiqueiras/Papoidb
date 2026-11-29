@@ -37,8 +37,6 @@ Caso (2): Registro menor do que 8 B. O registro concatena os bytes inseridos mai
 
 Puxa o registro da memória.
 
----
-
 # Módulo 2
 
 ## Conceitos importantes
@@ -61,8 +59,6 @@ Puxa o registro da memória.
 ## Decisão mais importante
 
 Implementar a lógica de exceção para o caso de o cache estar cheio de páginas pinadas . Foi necessário criar uma *flag booleana* (`kicked_out`) para controlar o fluxo. O objetivo era garantir que o loop percorresse toda a lista LRU em busca de uma "vítima". Se o loop terminasse sem que nenhuma página tivesse sido expulsa, a flag permaneceria `False` e a exceção `FullCacheError` seria lançada. Essa abordagem foi escolhida em vez de contar iterações, pois é mais segura caso a página expulsa esteja no meio da lista (quando o loop é interrompido com `break`).
-
----
 
 # Módulo 3
 
@@ -110,8 +106,6 @@ Quando a folha dividida é a própria raiz, é criada uma nova raiz interna, que
 
 Portanto, a implementação atual permite buscas, inserções em folhas com espaço disponível e split de folhas, incluindo a criação de uma nova raiz e a atualização de um pai que ainda possua espaço.
 
----
-
 # Módulo 4
 
 ## Conceitos importantes
@@ -131,3 +125,35 @@ Para a construção de um executor de comandos SQL, precisamos construir um tonk
 
 - No método de tokenização, não usamos o método nativo do python, o `split()`, pois ele não prevê nem o caso do fim do documento, nem o caso de ter caracteres alfanuméricos juntos a símbolos, já que ele pega o conjunto de caractere inteiro, sem distinções das classes. Foi necessário percorrer o comando sql por meio de estruturas de repetições e os índices das palavras
 - Para a classe Parser, foi decidido que fizessemos um método parse para cada comando em especial para não ferir o conceito da engenharia de software de responsabilidade única. Decidiu-se que o símbolo especial para finalizar um comando, o ponto e vírgula `;` não fosse obrigatório
+
+# Informações e detalhes do aprendizado e da implementação do mini db ao longo da construção do projeto
+
+## Tabela de dificuldade dos discentes
+Dificuldades Téoricas, Práticas e Dependências de IA Gen estão classificadas de 1 a 5.
+
+### Maria
+
+| Módulo | Dificuldade Teórica | Dificuldade Prática | Motivo da dificuldade | Dependência de IA Gen |
+| :--- | :---: | :---: | :--- | :---: |
+| M1 | 3 | 4 | Entendimento de Bytes e implementação e organização de slots | 3 |
+| M2 | 1 | 2 | A única dificuldade aqui foi o entendimento geral de como implementar o LRU | 2 |
+| M3 | 4 | 5 | Dificuldade para transpor a teoria à prática. Dificuldade para lidar com Ponteiros | 5 |
+| M4 | 2 | 3 | Entendimento e implementação do Executor foi o mais custoso, pela união de bytearray e árvores B+ na integração de M1, M2 e M3 | 3 |
+
+O módulo 3 foi o mais desafiador de todos, já que tive extrema dificuldade para lidar com ponteiros dos nós filhos. Além disso, a implementação de offsets foi confuso para entender o porquê eu tinha que controlar qual posição na página (nó) estava uma informação.
+
+No geral, os módulos que não dependiam exclusivamente de estruturas de dados mais robustas e implementação de bytearrays foram mais fáceis de se entender e de se codar, por causa da alta abstração e alto nível da ideia geral do trecho.
+
+Em questão do M4, o tokenizador e o parser foram muito satisfatórios, pois tive uma ideia geral de como mexemos em sintaxe de linguagens de programação.
+
+Declaro que utilizei como IA Generativa, de modo assistivo, o DeepSeek-V3. Utilizei para tentar fazer sozinha várias partes do código e validar, corrigir ou refatorá-las com a IA. Ainda, utilizei para gerar alguns testes automatizados.
+
+### João
+
+| Módulo | Dificuldade Teórica | Dificuldade Prática | Motivo da dificuldade | Dependência de IA Gen |
+| :--- | :---: | :---: | :--- | :---: |
+| M1 |  |  |  |  |
+| M2 |  |  |  |  |
+| M3 |  |  |  |  |
+| M4 |  |  | |  |
+

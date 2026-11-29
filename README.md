@@ -18,7 +18,7 @@ O projeto está sendo desenvolvido em módulos ordenados, contendo um tema cada 
 ### Trabalho Final (Parte 2)
 Tópico 1 - Executor e filtro: Implementação de `WHERE` simples no executor.
 
-A construção é baseada na linguagem **Python**, utilizando a biblioteca `struct`/`bytearray` para manipulação binária e `poetry` para gerenciamento de dependências. O repositório contém um arquivo `NOTES.md` documentando as decisões de projeto e trade-offs de cada módulo.
+A construção é baseada na linguagem **Python**, utilizando a biblioteca `struct`/`bytearray` para manipulação binária e `poetry` para gerenciamento de dependências. O repositório contém um arquivo [NOTES.md](NOTES.md) documentando as decisões de projeto e trade-offs de cada módulo.
 
 ## Estrura do projeto
 
