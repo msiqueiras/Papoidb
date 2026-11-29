@@ -152,8 +152,13 @@ Declaro que utilizei como IA Generativa, de modo assistivo, o DeepSeek-V3. Utili
 
 | Módulo | Dificuldade Teórica | Dificuldade Prática | Motivo da dificuldade | Dependência de IA Gen |
 | :--- | :---: | :---: | :--- | :---: |
-| M1 |  |  |  |  |
-| M2 |  |  |  |  |
-| M3 |  |  |  |  |
-| M4 |  |  | |  |
+| M1 | 3 | 4 | Compreensão da organização dos dados em páginas e registros. Dificuldade para trabalhar com manipulação de bytes, offsets e gerenciamento de slots | 4 |
+| M2 | 2 | 3 | Dificuldade para compreender o funcionamento do cache de páginas e da política de substituição LRU | 2 |
+| M3 | 4 | 5 | Dificuldade para transformar a estrutura teórica em codigo. Complexidade elevada para implemetação do Split na árvore B+ | 5 |
+| M4 | - | - | - | - |
 
+O M1 e o M2 apresentaram algumas dificuldades iniciais de compreensão, principalmente relacionadas à manipulação de bytes, organização dos dados em páginas e funcionamento do Buffer Pool. Entretanto, após superar essas dificuldades, passei a compreender melhor a organização interna do MiniDB e a relação entre seus componentes.
+
+O M3 foi o módulo mais desafiador durante o desenvolvimento. A implementação da Árvore B+ exigiu bastante esforço para transformar os conceitos teóricos em código, principalmente em relação aos ponteiros dos nós filhos e à utilização de offsets para controlar a posição das informações nas páginas. O Split também apresentou elevada complexidade, especialmente pelas particularidades da divisão dos nós e propagação das chaves, o que nos levou a reduzir o escopo de funcionamento para conseguir concluir a implementação dentro do prazo.
+
+Declaro que utilizei IA Generativa de modo assistivo durante o desenvolvimento. Apesar de procurar implementar boa parte do código por conta própria, recorri à ferramenta para esclarecer dúvidas de sintaxe Python, compreender conceitos e obter explicações sobre trechos de código. Também utilizei para gerar testes de validação e verificar o comportamento das implementações.
