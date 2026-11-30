@@ -128,7 +128,7 @@ class Parser:
         select_info = {"op": "SELECT", "table_name": table_identifier, "columns": columns, "where": where}
         return select_info
 
-    def parse(self):
+    def parse(self) -> dict:
         current_token = self.tokens[self.position]
         keyword_type_token = current_token[1]
         if keyword_type_token == "CREATE":

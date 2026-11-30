@@ -133,6 +133,9 @@ Para a construção de um executor de comandos SQL, precisamos construir um tonk
 - Limite de slot: cada página possui 4096 bytes, mas cada cabeçalho possui 16 bytes.Logo, temos 4080 bytes de informações que podem ser divididas em 8 slots de 510 bytes cada
 - Varredura Sequencial (SequentialScan): é um operador que lê as tabelas página à página, do início ao fim (slot a slot). Ele se comunica com o BufferPool para pegar as páginas da memória principal
 
+## Decisões importantes
+- Implementação uma Interface de Linha de Comando para execução de comandos SQL
+
 # Informações e detalhes do aprendizado e da implementação do mini db ao longo da construção do projeto
 
 ## Tabela de dificuldade dos discentes

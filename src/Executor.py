@@ -29,7 +29,7 @@ class Executor:
         nome_bytes = values[1].encode("utf-8").ljust(4, b'\x00')
         record_bytes = id_bytes + nome_bytes
 
-        slot = 0
+        slot = self.bplus_tree.root.getNumKeys()
         page.insert_record(slot, record_bytes)
 
         ptr_solo = (page_id * 1000) + slot
@@ -67,7 +67,30 @@ class Executor:
             return f"{id_lido}|{nome_lido}"
         
         else:
-            return "SELECT sem WHERE ainda não implementado no M4. O M5 fará isso."
+            # SELECT sem WHERE -> Varredura Sequencial
+            from src.Operators import SequentialScan
+            
+            scan = SequentialScan(self.buffer_pool, table_info["first_page"])
+            scan.open_register()
+            
+            resultados = []
+            while True:
+                registro = scan.next_register()
+                if registro is None:
+                    break
+                
+                # Formata o registro (ID|Nome)
+                import struct
+                id_lido = struct.unpack(">I", registro[0:4])[0]
+                nome_lido = registro[4:8].decode("utf-8").strip('\x00')
+                resultados.append(f"{id_lido}|{nome_lido}")
+            
+            scan.close_register()
+            
+            if resultados:
+                return "\n".join(resultados)
+            else:
+                return "NENHUM REGISTRO ENCONTRADO."
 
     def execute(self, tree: dict):
         op = tree["op"]
