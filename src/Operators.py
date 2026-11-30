@@ -38,3 +38,35 @@ class SequentialScan(Operator):
 
     def close_register(self):
         pass
+
+
+class IndexScan(Operator):
+    def __init__(self):
+        pass #jv 
+
+
+class Filter(Operator):
+    def __init__(self, scanner: SequentialScan | IndexScan, column_id, expected_value):
+        self.scanner = scanner
+        self.column_id = column_id
+        self.expected_value = expected_value
+
+    def open_register(self):
+        self.scanner.open_register()  
+        
+    def next_register(self):
+        while True:
+            register = self.scanner.next_register()
+            if register is None:
+                return None
+            
+            
+            start = self.column_id * 4
+            end = start + 4
+            value_id = int.from_bytes(register[start:end], byteorder='big')
+            
+            if value_id == self.expected_value:
+                return register
+
+    def close_register(self):
+        self.scanner.close_register() 
