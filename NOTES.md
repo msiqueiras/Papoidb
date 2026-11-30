@@ -121,10 +121,17 @@ Para a construção de um executor de comandos SQL, precisamos construir um tonk
 
 - Possui métodos de identificação especial para os comandos de CREATE TABLE, INSERT INTO e SELECT FROM + orquestrador do método
 
-## Decisões importantes de implementação
+## Decisões mais importantes
 
 - No método de tokenização, não usamos o método nativo do python, o `split()`, pois ele não prevê nem o caso do fim do documento, nem o caso de ter caracteres alfanuméricos juntos a símbolos, já que ele pega o conjunto de caractere inteiro, sem distinções das classes. Foi necessário percorrer o comando sql por meio de estruturas de repetições e os índices das palavras
 - Para a classe Parser, foi decidido que fizessemos um método parse para cada comando em especial para não ferir o conceito da engenharia de software de responsabilidade única. Decidiu-se que o símbolo especial para finalizar um comando, o ponto e vírgula `;` não fosse obrigatório
+
+# Tópico 1 - 	Executor e filtro -	`WHERE` com modelo iterador, varredura sequencial e varredura por índice
+
+## Conceitos importantes
+
+- Limite de slot: cada página possui 4096 bytes, mas cada cabeçalho possui 16 bytes.Logo, temos 4080 bytes de informações que podem ser divididas em 8 slots de 510 bytes cada
+- Varredura Sequencial (SequentialScan): é um operador que lê as tabelas página à página, do início ao fim (slot a slot). Ele se comunica com o BufferPool para pegar as páginas da memória principal
 
 # Informações e detalhes do aprendizado e da implementação do mini db ao longo da construção do projeto
 
@@ -139,6 +146,8 @@ Dificuldades Téoricas, Práticas e Dependências de IA Gen estão classificadas
 | M2 | 1 | 2 | A única dificuldade aqui foi o entendimento geral de como implementar o LRU | 2 |
 | M3 | 4 | 5 | Dificuldade para transpor a teoria à prática. Dificuldade para lidar com Ponteiros | 5 |
 | M4 | 2 | 3 | Entendimento e implementação do Executor foi o mais custoso, pela união de bytearray e árvores B+ na integração de M1, M2 e M3 | 3 |
+| Tópico 1 | 2 | 2 | Compreensão de como aplicar o filtro em registros binários | 2 |
+
 
 O módulo 3 foi o mais desafiador de todos, já que tive extrema dificuldade para lidar com ponteiros dos nós filhos. Além disso, a implementação de offsets foi confuso para entender o porquê eu tinha que controlar qual posição na página (nó) estava uma informação.
 
