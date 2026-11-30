@@ -14,7 +14,16 @@ class Catalog:
     def add_table(self, name: str, first_page: int, columns: list):
         self.tables[name] = {
             "first_page": first_page,
-            "columns": columns
+            "columns": columns,
+            "indexes": {}
         }
 
-        
+    def add_index(self, table_name: str, column_name: str) -> None:
+        if table_name not in self.tables:
+            raise SemanticError(f"A TABELA '{table_name}' NÃO EXISTE NO DISCO")
+        self.tables[table_name]["indexes"][column_name] = True
+
+    def has_index(self, table_name: str, column_name: str) -> None:
+        if table_name not in self.tables:
+            return False
+        return column_name in self.tables[table_name]["indexes"]

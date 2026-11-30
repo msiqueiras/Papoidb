@@ -12,6 +12,9 @@ class Executor:
         columns = tree["columns"]
         self.catalog.add_table(table_name, 2, columns)
 
+        if columns:
+            self.catalog.add_index(table_name, columns[0]["name"])
+
         return "OK"   
 
     def _execute_insert(self, tree):
