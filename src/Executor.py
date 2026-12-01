@@ -33,6 +33,7 @@ class Executor:
         table_info["next_slot"] += 1
         
         page.insert_record(slot, record_bytes)
+        self.buffer_pool.mark_dirty(page_id)
 
         ptr_solo = (page_id * 1000) + slot
         self.bplus_tree.insert(key, ptr_solo)
