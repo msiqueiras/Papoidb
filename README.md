@@ -70,7 +70,7 @@ A construção é baseada na linguagem **Python**, utilizando a bibliotecas `str
 | 2 | Implementado |
 | 3 | Implementado |
 | 4 | Implementado |
-| Tópico 1 | Em implementação |
+| Tópico 1 | Implementado |
 
 ## Como executar
 Em seu terminal, rode o comando:
