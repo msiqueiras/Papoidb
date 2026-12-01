@@ -29,7 +29,9 @@ class Executor:
         nome_bytes = values[1].encode("utf-8").ljust(4, b'\x00')
         record_bytes = id_bytes + nome_bytes
 
-        slot = self.bplus_tree.root.getNumKeys()
+        slot = table_info["next_slot"]
+        table_info["next_slot"] += 1
+        
         page.insert_record(slot, record_bytes)
 
         ptr_solo = (page_id * 1000) + slot

@@ -15,7 +15,8 @@ class Catalog:
         self.tables[name] = {
             "first_page": first_page,
             "columns": columns,
-            "indexes": {}
+            "indexes": {},
+            "next_slot": 0,
         }
 
     def add_index(self, table_name: str, column_name: str) -> None:
