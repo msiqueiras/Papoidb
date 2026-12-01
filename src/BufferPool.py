@@ -62,6 +62,6 @@ class BufferPool:
             lru.append(page_id)
             return new_frame.page
         
-        def mark_dirty(self, page_id: int) -> None:
-            if page_id in self.pages:
-                self.pages[page_id].dirty = True
+    def mark_dirty(self, page_id: int) -> None:
+        if page_id in self.pages:
+            self.pages[page_id].dirty = True
