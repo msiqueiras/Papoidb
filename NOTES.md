@@ -132,6 +132,7 @@ Para a construção de um executor de comandos SQL, precisamos construir um tonk
 
 - Limite de slot: cada página possui 4096 bytes, mas cada cabeçalho possui 16 bytes.Logo, temos 4080 bytes de informações que podem ser divididas em 8 slots de 510 bytes cada
 - Varredura Sequencial (SequentialScan): é um operador que lê as tabelas página à página, do início ao fim (slot a slot). Ele se comunica com o BufferPool para pegar as páginas da memória principal
+- Varredura Indexada (IndexScan): é um operador que consulta a árvore B+ para buscar o ponteiro do registro através de uma chave. Ele recupera a página via BufferPool e devolve o registro. 
 
 ## Decisões importantes
 - Implementação uma Interface de Linha de Comando para execução de comandos SQL
@@ -167,7 +168,8 @@ Declaro que utilizei como IA Generativa, de modo assistivo, o DeepSeek-V3. Utili
 | M1 | 3 | 4 | Compreensão da organização dos dados em páginas e registros. Dificuldade para trabalhar com manipulação de bytes, offsets e gerenciamento de slots | 4 |
 | M2 | 2 | 3 | Dificuldade para compreender o funcionamento do cache de páginas e da política de substituição LRU | 2 |
 | M3 | 4 | 5 | Dificuldade para transformar a estrutura teórica em codigo. Complexidade elevada para implemetação do Split na árvore B+ | 5 |
-| M4 | - | - | - | - |
+| M4 | 2 | 3 | Implementar a integração entre os componentes, garantindo consistência e gerenciamento correto das operações de armazenamento | 3 |
+| Tópico 1 | 2 | 2 | Adicionar uma lógica que funcionasse de acordo com a estrutura já definida sem refatorar totalmente outros módulo | 3 |
 
 O M1 e o M2 apresentaram algumas dificuldades iniciais de compreensão, principalmente relacionadas à manipulação de bytes, organização dos dados em páginas e funcionamento do Buffer Pool. Entretanto, após superar essas dificuldades, passei a compreender melhor a organização interna do MiniDB e a relação entre seus componentes.
 
