@@ -46,51 +46,44 @@ class Executor:
 
         
         if where is not None:
-            reached_value = where["value"]
+            from src.Operators import IndexScan
             
             
-            ptr_solo = self.bplus_tree.search(reached_value)
-            
-            if ptr_solo is None:
-                return "NENHUM REGISTRO ENCONTRADO."
-            
-            page_id = ptr_solo // 1000
-            slot = ptr_solo % 1000
-            
-            page = self.buffer_pool.fetch_page(page_id)
-            record_bytes = page.get_record(slot)
-            
-            import struct
-            id_lido = struct.unpack(">I", record_bytes[0:4])[0]
-            nome_lido = record_bytes[4:8].decode("utf-8").strip('\x00')
-            
-            return f"{id_lido}|{nome_lido}"
-        
-        else:
-            # SELECT sem WHERE -> Varredura Sequencial
-            from src.Operators import SequentialScan
-            
-            scan = SequentialScan(self.buffer_pool, table_info["first_page"])
+            scan = IndexScan(self.buffer_pool, self.bplus_tree, where["value"])
             scan.open_register()
-            
-            resultados = []
-            while True:
-                registro = scan.next_register()
-                if registro is None:
-                    break
-                
-                # Formata o registro (ID|Nome)
-                import struct
-                id_lido = struct.unpack(">I", registro[0:4])[0]
-                nome_lido = registro[4:8].decode("utf-8").strip('\x00')
-                resultados.append(f"{id_lido}|{nome_lido}")
-            
+            record_bytes = scan.next_register()
             scan.close_register()
             
-            if resultados:
-                return "\n".join(resultados)
-            else:
+            if record_bytes is None:
                 return "NENHUM REGISTRO ENCONTRADO."
+            
+            
+            id_lido = struct.unpack(">I", record_bytes[0:4])[0]
+            nome_lido = record_bytes[4:8].decode("utf-8").strip('\x00')
+            return f"{id_lido}|{nome_lido}"
+        
+        # SELECT sem WHERE -> Varredura Sequencial
+        from src.Operators import SequentialScan
+        
+        scan = SequentialScan(self.buffer_pool, table_info["first_page"])
+        scan.open_register()
+        
+        resultados = []
+        while True:
+            registro = scan.next_register()
+            if registro is None:
+                break
+            
+            # Formata o registro (ID|Nome)
+            id_lido = struct.unpack(">I", registro[0:4])[0]
+            nome_lido = registro[4:8].decode("utf-8").strip('\x00')
+            resultados.append(f"{id_lido}|{nome_lido}")
+        
+        scan.close_register()
+        
+        if resultados:
+            return "\n".join(resultados)
+        return "NENHUM REGISTRO ENCONTRADO."
 
     def execute(self, tree: dict):
         op = tree["op"]
