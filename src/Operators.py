@@ -41,8 +41,32 @@ class SequentialScan(Operator):
 
 
 class IndexScan(Operator):
-    def __init__(self):
-        pass #jv 
+    def __init__(self, buffer_pool, bplus_tree, key):
+        self.buffer_pool = buffer_pool
+        self.bplus_tree = bplus_tree
+        self.key = key
+        self.done = False
+
+    def open_register(self) -> None:
+        self.done = False
+
+    def next_register(self):
+        if self.done:
+            return None
+        self.done = True
+
+        ptr = self.bplus_tree.search(self.key)
+        if ptr is None:
+            return None
+
+        page_id = ptr // 1000
+        slot = ptr % 1000
+
+        page = self.buffer_pool.fetch_page(page_id)
+        return page.get_record(slot)
+
+    def close_register(self):
+        pass
 
 
 class Filter(Operator):
