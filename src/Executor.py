@@ -18,6 +18,7 @@ class Executor:
         return "OK"   
 
     def _execute_insert(self, tree):
+
         table_name = tree["table_name"]
         values = tree["values"]
         table_info = self.catalog.search_table(table_name)
@@ -25,16 +26,19 @@ class Executor:
         page = self.buffer_pool.fetch_page(page_id)
 
         key = values[0]
+        
+        #VERIFICA SE A CHAVE JÁ EXISTE ANTES DE INSERIR
+        if self.bplus_tree.search(key) is not None:
+            return f"ERRO: Chave '{key}' JÁ EXISTE NA TABELA."
+        
+        #Se não existe, insere no M1
         id_bytes = struct.pack(">I", key)
         nome_bytes = values[1].encode("utf-8").ljust(4, b'\x00')
         record_bytes = id_bytes + nome_bytes
 
-        slot = table_info["next_slot"]
-        table_info["next_slot"] += 1
-        
+        slot = self.bplus_tree.root.getNumKeys()
         page.insert_record(slot, record_bytes)
-        self.buffer_pool.mark_dirty(page_id)
-
+            
         ptr_solo = (page_id * 1000) + slot
         self.bplus_tree.insert(key, ptr_solo)
 
